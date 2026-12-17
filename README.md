@@ -1,31 +1,22 @@
-# Hi, I'm Jeel Viradiya 👋
+# Jeel Viradiya — Portfolio
 
-## 🚀 About Me
-Computer Science Engineering student passionate about Full Stack Development and Data Structures & Algorithms.
+A responsive personal portfolio built with Next.js, React, TypeScript, Tailwind CSS, and Framer Motion.
 
-## 🛠️ Tech Stack
-- Java
-- React.js
-- Node.js
-- Express.js
-- MongoDB
-- MySQL
-- Git & GitHub
+## Run locally
 
-## 📚 Currently Learning
-- Advanced React
-- DSA in Java
-- System Design
+```bash
+npm ci
+npm run dev
+```
 
-## 💻 Featured Project
-### Portfolio Website
-A responsive personal portfolio built with React.js showcasing my projects, skills, and achievements.
+Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-## 🏆 Achievements
-- Solved problems on LeetCode
-- Built Full Stack Projects
-- Active GitHub Contributor
+## Sections
 
-## 📫 Connect With Me
-- GitHub: github.com/Jeelviradiya2006
-- LeetCode: leel9428
+- Introduction and interactive About cards
+- Learning and professional journey
+- Skills and development services
+- Selected projects linked to their public GitHub repositories
+- Contact links and social profiles
+
+Project details and links are maintained in `components/projects-section.tsx`. The optimized portrait image is in `public/profile.webp`.

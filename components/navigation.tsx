@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useState } from "react";
 
-const navLinks = [
-  { href: "#home", label: "Home" },
+const links = [
   { href: "#about", label: "About" },
+  { href: "#journey", label: "Journey" },
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#contact", label: "Contact" },
@@ -14,99 +14,68 @@ const navLinks = [
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   return (
-    <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-background/80 backdrop-blur-xl border-b border-border shadow-lg shadow-black/5"
-          : "bg-transparent"
-      }`}
-    >
-      <nav className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <header className="site-header">
+      <nav className="site-nav" aria-label="Main navigation">
         <a
           href="#home"
-          className="text-xl font-bold gradient-text hover:opacity-80 transition-opacity"
+          className="brand-mark"
+          aria-label="Jeel Viradiya, back to top"
+          onClick={() => setIsOpen(false)}
         >
-          JV
+          JV<span>.</span>
         </a>
 
-        {/* Desktop Navigation */}
-        <ul className="hidden md:flex items-center gap-1">
-          {navLinks.map((link) => (
+        <ul className="desktop-nav">
+          {links.map((link) => (
             <li key={link.href}>
-              <a
-                href={link.href}
-                className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground rounded-full hover:bg-white/5 transition-all"
-              >
+              <a className="nav-link" href={link.href}>
                 {link.label}
               </a>
             </li>
           ))}
         </ul>
 
-        {/* CTA Button */}
-        <a
-          href="#contact"
-          className="hidden md:inline-flex items-center gap-2 px-5 py-2 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity"
-        >
-          Let&apos;s Talk
+        <a className="nav-cta" href="#contact">
+          Let&apos;s connect <ArrowUpRight size={15} aria-hidden="true" />
         </a>
 
-        {/* Mobile Menu Button */}
         <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden p-2 text-foreground rounded-lg hover:bg-white/5 transition-colors"
-          aria-label={isOpen ? "Close menu" : "Open menu"}
+          className="mobile-menu-toggle"
+          type="button"
+          onClick={() => setIsOpen((open) => !open)}
+          aria-expanded={isOpen}
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-controls="mobile-nav"
         >
-          {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {isOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
       </nav>
 
-      {/* Mobile Navigation */}
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          exit={{ opacity: 0, height: 0 }}
-          className="md:hidden glass border-b border-border"
-        >
-          <ul className="px-6 py-4 space-y-2">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="block px-4 py-2 text-muted-foreground hover:text-foreground hover:bg-white/5 rounded-lg transition-all"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-            <li className="pt-2">
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            id="mobile-nav"
+            className="mobile-nav-panel"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+          >
+            {links.map((link) => (
               <a
-                href="#contact"
+                key={link.href}
+                href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="block px-4 py-2 rounded-full bg-primary text-primary-foreground text-center font-medium"
               >
-                Let&apos;s Talk
+                {link.label}
+                <ArrowUpRight size={16} aria-hidden="true" />
               </a>
-            </li>
-          </ul>
-        </motion.div>
-      )}
-    </motion.header>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }

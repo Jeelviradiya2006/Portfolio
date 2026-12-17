@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { CustomCursor } from "@/components/custom-cursor";
-import { AnimatedBackground } from "@/components/animated-background";
+import { MotionConfig } from "framer-motion";
 import "./globals.css";
 
 const inter = Inter({
@@ -16,22 +15,21 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Jeel Viradiya | Senior React Developer",
+  title: "Jeel Viradiya | Full Stack Developer",
   description:
-    "Senior React Developer specializing in high-performance, scalable web applications. Expert in React, Next.js, TypeScript, and modern frontend architecture.",
+    "Jeel Viradiya is a Computer Science Engineering student and aspiring Full Stack Developer interested in building thoughtful web experiences.",
   keywords: [
-    "React Developer",
-    "Frontend Engineer",
-    "Next.js",
-    "TypeScript",
+    "Jeel Viradiya",
     "Full Stack Developer",
+    "Software Engineer",
+    "React",
+    "Node.js",
     "Web Development",
   ],
   authors: [{ name: "Jeel Viradiya" }],
   openGraph: {
-    title: "Jeel Viradiya | Senior React Developer",
-    description:
-      "Building high-performance, scalable web applications with modern frontend technologies.",
+    title: "Jeel Viradiya | Full Stack Developer",
+    description: "A Computer Science Engineering student exploring full-stack development and thoughtful web experiences.",
     type: "website",
   },
   icons: {
@@ -64,10 +62,10 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrainsMono.variable} bg-background`}
     >
       <body className="font-sans antialiased">
-        <AnimatedBackground />
-        <CustomCursor />
-        {children}
-        {process.env.NODE_ENV === "production" && <Analytics />}
+        <MotionConfig reducedMotion="user">
+          {children}
+          {process.env.NODE_ENV === "production" && <Analytics />}
+        </MotionConfig>
       </body>
     </html>
   );
