@@ -396,17 +396,40 @@ a:focus-visible {
 
 .portrait-frame {
   position: relative;
-  width: min(100%, 410px);
-  height: 480px;
+  width: min(100%, 420px);
+  height: 500px;
   overflow: hidden;
-  border: 1px solid rgba(223, 236, 194, 0.18);
-  border-radius: 42% 42% 20px 20px;
+  border: 1px solid rgba(223, 236, 194, 0.24);
+  border-radius: 190px 190px 24px 24px;
   background:
     radial-gradient(ellipse at 50% 40%, rgba(187, 220, 133, 0.23), transparent 58%),
     linear-gradient(145deg, #24291f, #121410 66%);
   box-shadow: 0 38px 110px rgba(0, 0, 0, 0.38), inset 0 0 70px rgba(198, 241, 127, 0.035);
-  transform: rotate(1.2deg);
-  transition: transform 350ms ease, border-color 350ms ease;
+  transform: rotate(1.8deg);
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1), border-color 350ms ease;
+}
+
+.portrait-frame::before {
+  position: absolute;
+  z-index: 2;
+  inset: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 178px 178px 16px 16px;
+  content: "";
+  pointer-events: none;
+}
+
+.portrait-frame::after {
+  position: absolute;
+  z-index: 2;
+  right: 18px;
+  bottom: 18px;
+  width: 54px;
+  height: 54px;
+  border-right: 2px solid rgba(198, 241, 127, 0.72);
+  border-bottom: 2px solid rgba(198, 241, 127, 0.72);
+  content: "";
+  pointer-events: none;
 }
 
 .hero-portrait:hover .portrait-frame {
@@ -415,9 +438,9 @@ a:focus-visible {
 }
 
 .portrait-image {
-  object-fit: contain;
-  object-position: center bottom;
-  filter: saturate(0.82) contrast(1.025);
+  object-fit: cover;
+  object-position: center 18%;
+  filter: saturate(0.96) contrast(1.04);
 }
 
 .portrait-orbit {
